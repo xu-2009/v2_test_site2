@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ page_title }} | Modern Flask Site</title>
+    <title>{{ title }} | Modern Flask Site</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <header class="site-header">
-        <div class="container nav">
-            <a href="{{ url_for('home') }}" class="brand">ModernSite</a>
-            <nav>
+        <div class="container nav-container">
+            <a class="brand" href="{{ url_for('home') }}">ModernSite</a>
+            <nav class="nav">
                 <a href="{{ url_for('home') }}" class="active">Home</a>
                 <a href="{{ url_for('about') }}">About</a>
                 <a href="{{ url_for('contact') }}">Contact</a>
@@ -21,44 +21,46 @@
     <main>
         <section class="hero">
             <div class="container hero-content">
-                <div>
-                    <span class="eyebrow">Clean. Modern. Minimal.</span>
-                    <h1>Welcome to your Flask website</h1>
-                    <p class="lead">
-                        A simple multi-page site with a polished layout, responsive design,
-                        and a modern visual style.
+                <div class="hero-text">
+                    <span class="eyebrow">Welcome to your Flask website</span>
+                    <h1>Build simple ideas with a clean, modern web presence.</h1>
+                    <p>
+                        This starter site includes a polished layout, responsive design,
+                        and dedicated Home, About, and Contact pages to help you launch quickly.
                     </p>
                     <div class="hero-actions">
-                        <a href="{{ url_for('about') }}" class="btn btn-primary">Learn More</a>
-                        <a href="{{ url_for('contact') }}" class="btn btn-secondary">Get in Touch</a>
+                        <a class="btn btn-primary" href="{{ url_for('about') }}">Learn More</a>
+                        <a class="btn btn-secondary" href="{{ url_for('contact') }}">Get in Touch</a>
                     </div>
                 </div>
-                <div class="card feature-card">
-                    <h2>Why this project?</h2>
-                    <ul class="feature-list">
-                        <li>Built with Flask</li>
-                        <li>Responsive modern UI</li>
-                        <li>Simple, clean structure</li>
-                        <li>Ready to run locally</li>
-                    </ul>
+                <div class="hero-card">
+                    <div class="card">
+                        <h2>Why this project?</h2>
+                        <ul>
+                            <li>Minimal Flask setup</li>
+                            <li>Modern and responsive styling</li>
+                            <li>Clear page structure</li>
+                            <li>Easy to customize and extend</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="section">
-            <div class="container grid-three">
-                <div class="info-card">
+        <section class="features">
+            <div class="container grid-3">
+                <article class="feature-card">
                     <h3>Fast Setup</h3>
-                    <p>Get started quickly with a minimal structure that is easy to expand.</p>
-                </div>
-                <div class="info-card">
-                    <h3>Elegant Design</h3>
-                    <p>Modern colors, spacing, and typography for a polished presentation.</p>
-                </div>
-                <div class="info-card">
+                    <p>Start with a complete runnable project and focus on your content right away.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Clean Design</h3>
+                    <p>A balanced layout, modern typography, and subtle effects create a polished look.</p>
+                </article>
+                <article class="feature-card">
                     <h3>Easy Navigation</h3>
-                    <p>Dedicated Home, About, and Contact pages connected with a consistent layout.</p>
-                </div>
+                    <p>Simple page structure makes it intuitive for visitors to explore your site.</p>
+                </article>
             </div>
         </section>
     </main>

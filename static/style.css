@@ -4,14 +4,13 @@
     --surface: rgba(255, 255, 255, 0.08);
     --surface-strong: rgba(255, 255, 255, 0.12);
     --text: #e8ecf7;
-    --muted: #a7b0c9;
-    --primary: #7c9cff;
-    --primary-strong: #5f84ff;
+    --muted: #a8b1c7;
+    --primary: #6ea8fe;
+    --primary-strong: #4f8df7;
     --accent: #7ef0c2;
     --border: rgba(255, 255, 255, 0.12);
     --shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
     --radius: 18px;
-    --radius-sm: 12px;
     --container: 1120px;
 }
 
@@ -19,18 +18,18 @@
     box-sizing: border-box;
 }
 
-html, body {
-    margin: 0;
-    padding: 0;
+html {
+    scroll-behavior: smooth;
 }
 
 body {
+    margin: 0;
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    background:
-        radial-gradient(circle at top left, rgba(124, 156, 255, 0.18), transparent 28%),
-        radial-gradient(circle at bottom right, rgba(126, 240, 194, 0.12), transparent 28%),
-        linear-gradient(180deg, #0b1020 0%, #0d1430 100%);
     color: var(--text);
+    background:
+        radial-gradient(circle at top left, rgba(110, 168, 254, 0.18), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(126, 240, 194, 0.12), transparent 25%),
+        linear-gradient(180deg, #0a0f1e 0%, #0d1326 100%);
     min-height: 100vh;
     line-height: 1.6;
 }
@@ -49,12 +48,12 @@ a {
     position: sticky;
     top: 0;
     z-index: 10;
-    backdrop-filter: blur(16px);
-    background: rgba(11, 16, 32, 0.72);
+    backdrop-filter: blur(14px);
+    background: rgba(10, 15, 30, 0.65);
     border-bottom: 1px solid var(--border);
 }
 
-.nav {
+.nav-container {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -67,21 +66,21 @@ a {
     letter-spacing: 0.02em;
 }
 
-nav {
+.nav {
     display: flex;
-    gap: 1rem;
+    gap: 0.5rem;
     flex-wrap: wrap;
 }
 
-nav a {
+.nav a {
     color: var(--muted);
-    padding: 0.55rem 0.9rem;
+    padding: 0.7rem 1rem;
     border-radius: 999px;
-    transition: 0.2s ease;
+    transition: all 0.2s ease;
 }
 
-nav a:hover,
-nav a.active {
+.nav a:hover,
+.nav a.active {
     color: var(--text);
     background: rgba(255, 255, 255, 0.08);
 }
@@ -101,31 +100,31 @@ nav a.active {
 .eyebrow {
     display: inline-block;
     color: var(--accent);
+    font-size: 0.9rem;
     font-weight: 700;
-    font-size: 0.92rem;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 0.8rem;
+    letter-spacing: 0.12em;
+    margin-bottom: 1rem;
 }
 
 h1, h2, h3 {
-    line-height: 1.15;
     margin-top: 0;
+    line-height: 1.15;
 }
 
 h1 {
-    font-size: clamp(2.4rem, 5vw, 4.4rem);
+    font-size: clamp(2.4rem, 5vw, 4.5rem);
     margin-bottom: 1rem;
 }
 
 h2 {
     font-size: 1.5rem;
-    margin-bottom: 0.8rem;
+    margin-bottom: 0.75rem;
 }
 
 h3 {
     font-size: 1.2rem;
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.5rem;
 }
 
 p {
@@ -133,19 +132,16 @@ p {
     color: var(--muted);
 }
 
-.lead {
-    font-size: 1.1rem;
-    max-width: 60ch;
-}
-
-.narrow {
-    max-width: 48rem;
+.hero-text p,
+.page-intro {
+    max-width: 700px;
+    font-size: 1.05rem;
 }
 
 .hero-actions {
     display: flex;
     gap: 1rem;
-    margin-top: 1.5rem;
+    margin-top: 1.75rem;
     flex-wrap: wrap;
 }
 
@@ -153,39 +149,32 @@ p {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.9rem 1.2rem;
+    border: none;
     border-radius: 999px;
+    padding: 0.9rem 1.25rem;
     font-weight: 700;
-    border: 1px solid transparent;
-    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
 }
 
 .btn:hover {
     transform: translateY(-1px);
+    opacity: 0.95;
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, var(--primary), var(--primary-strong));
-    color: white;
-    box-shadow: 0 10px 30px rgba(95, 132, 255, 0.3);
+    color: #07101f;
+    background: linear-gradient(135deg, var(--accent), #9cefd4);
 }
 
 .btn-secondary {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: var(--border);
     color: var(--text);
-}
-
-.full-width {
-    width: 100%;
-}
-
-.section {
-    padding: 1rem 0 4rem;
+    background: rgba(255, 255, 255, 0.08);
 }
 
 .card,
-.info-card {
+.feature-card,
+.content-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -196,117 +185,81 @@ p {
     padding: 1.5rem;
 }
 
-.feature-card {
-    padding: 1.75rem;
-}
-
-.feature-list {
-    margin: 1rem 0 0;
+.card ul,
+.styled-list {
+    margin: 0;
     padding-left: 1.2rem;
     color: var(--muted);
 }
 
-.grid-three {
+.features,
+.content-section {
+    padding: 1rem 0 4rem;
+}
+
+.grid-3 {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1.25rem;
 }
 
-.info-card {
-    padding: 1.4rem;
+.feature-card,
+.content-card {
+    padding: 1.5rem;
 }
 
-.page-main {
-    padding-bottom: 2rem;
-}
-
-.split-layout {
+.two-column,
+.contact-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
 }
 
-.form-wrap {
-    display: flex;
-    justify-content: center;
-}
-
-.contact-card {
-    width: min(100%, 720px);
+.page-main {
+    padding-bottom: 1rem;
 }
 
 .contact-form {
     display: grid;
-    gap: 1rem;
+    gap: 0.8rem;
 }
 
-.form-group {
-    display: grid;
-    gap: 0.45rem;
-}
-
-label {
-    font-weight: 700;
-    color: var(--text);
-}
-
-input,
-textarea {
-    width: 100%;
-    border: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--text);
-    border-radius: var(--radius-sm);
-    padding: 0.9rem 1rem;
-    outline: none;
-    font: inherit;
-    transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
-}
-
-input::placeholder,
-textarea::placeholder {
-    color: #8b95b2;
-}
-
-input:focus,
-textarea:focus {
-    border-color: rgba(124, 156, 255, 0.8);
-    box-shadow: 0 0 0 4px rgba(124, 156, 255, 0.12);
-    background: rgba(255, 255, 255, 0.06);
-}
-
-.flash-messages {
-    margin-bottom: 1rem;
-    display: grid;
-    gap: 0.75rem;
-}
-
-.flash {
-    padding: 0.9rem 1rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
+.contact-form label {
     font-weight: 600;
+    color: var(--text);
 }
 
-.flash.success {
-    background: rgba(126, 240, 194, 0.12);
-    color: #b8f7de;
-    border-color: rgba(126, 240, 194, 0.3);
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 0.95rem 1rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface-strong);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.flash.error {
-    background: rgba(255, 107, 107, 0.12);
-    color: #ffc1c1;
-    border-color: rgba(255, 107, 107, 0.3);
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #96a0b8;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: rgba(110, 168, 254, 0.6);
+    box-shadow: 0 0 0 4px rgba(110, 168, 254, 0.12);
+}
+
+.contact-info p {
+    margin-bottom: 0.5rem;
 }
 
 .site-footer {
+    padding: 1.5rem 0 2rem;
     border-top: 1px solid var(--border);
-    margin-top: 2rem;
-}
-
-.site-footer .container {
-    padding: 1.5rem 0;
+    background: rgba(255, 255, 255, 0.03);
 }
 
 .site-footer p {
@@ -317,32 +270,35 @@ textarea:focus {
 
 @media (max-width: 900px) {
     .hero-content,
-    .grid-three,
-    .split-layout {
+    .grid-3,
+    .two-column,
+    .contact-grid {
         grid-template-columns: 1fr;
     }
 
     .hero,
     .page-hero {
-        padding-top: 3.5rem;
+        padding-top: 4rem;
     }
 }
 
 @media (max-width: 640px) {
-    .nav {
+    .nav-container {
         flex-direction: column;
-        gap: 0.8rem;
+        gap: 0.75rem;
     }
 
-    nav {
+    .nav {
         justify-content: center;
     }
 
-    .hero-actions {
-        flex-direction: column;
+    h1 {
+        font-size: 2.4rem;
     }
 
-    .btn {
-        width: 100%;
+    .feature-card,
+    .content-card,
+    .card {
+        padding: 1.25rem;
     }
 }
